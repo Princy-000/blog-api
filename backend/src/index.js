@@ -10,8 +10,16 @@ dotenv.config()
 const app = express()
 const PORT = process.env.PORT || 3001
 
+// CORS for production (allow Vercel domains)
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  process.env.FRONTEND_BLOG_URL,
+  process.env.FRONTEND_AUTHOR_URL
+].filter(Boolean)
+
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:5174']
+  origin: allowedOrigins
 }))
 app.use(express.json())
 
